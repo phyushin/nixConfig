@@ -161,11 +161,17 @@
       enable = true;
       # videoDrivers = ["vmware"]; # is not compatible with m1
       videoDrivers = ["vmware"];
+      # videoDrivers alone only installs the package; force X to actually
+      # use it (otherwise auto-probing may pick modesetting).
+      deviceSection = ''
+        Driver "vmware"
+      '';
       # Enable touchpad support (enabled default in most desktopManager).
       displayManager.lightdm = {
         enable = true;
-        background = "/home/phyu/Downloads/ff14_backgrounds/blm.png";
-        };
+        # background was a gridania path (/home/phyu/Downloads/...) that
+        # doesn't exist on voidsent — left unset until we pick one.
+      };
       desktopManager.cinnamon.enable = true;
       # libinput.enable = true;
       xkb = {
