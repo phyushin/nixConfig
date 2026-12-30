@@ -29,7 +29,9 @@
       # Creates the `keycloak` database + user on the local postgresql
       # service (services/postgresql.nix enables it).
       createLocally = true;
-      passwordFile = pkgs.writeText "keycloak-db-password" "changeme";
+      # Must be a string path (the module treats it as a secret file);
+      # coerce the writeText derivation to its store path.
+      passwordFile = "${pkgs.writeText "keycloak-db-password" "changeme"}";
     };
   };
 
