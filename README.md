@@ -124,5 +124,6 @@ modules/
 - SSH to test bed: `ssh -i ..\..\ai_bot_key phyu@10.0.0.222` (key in
   `brain/`); repo lives at `~/nixos-config` there. Note: nix's git flake
   source only sees committed files — commit before evaluating on the VM.
-- Status: dendritic conversion + matrix/keycloak/postgres services added;
-  voidsent deploy in progress (`nixos-rebuild switch --flake .#voidsent`).
+- Status: deployed and switched on voidsent (2026-12-30). Matrix + Keycloak
+  are enabled but use placeholders (`sso.example.com` / `matrix.example.com`,
+  `changeme` passwords) — fix those before real use. Not yet pushed to GitHub.
