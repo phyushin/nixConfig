@@ -13,7 +13,6 @@
     open-vm-tools
     openssl
     pinentry-curses
-    realvnc-vnc-viewer
     sbctl
     spice-gtk
     spice-vdagent
