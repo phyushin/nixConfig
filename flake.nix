@@ -1,5 +1,5 @@
 {
-  description = "Pentesting Setup";
+  description = "NixOS configuration";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
@@ -15,11 +15,11 @@
       # Optional but recommended to limit the size of your system closure.
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    
-  hyprland ={
-    url = "github:hyprwm/Hyprland";
+
+    hyprland = {
+      url = "github:hyprwm/Hyprland";
     };
-    
+
   };
 
   outputs =
@@ -27,7 +27,6 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
-      headplane,
       lanzaboote,
       ...
     }@inputs:
@@ -43,7 +42,8 @@
         };
       };
 
-      # Unstable pkgs
+      # Unstable pkgs, handed to every module via specialArgs as
+      # `pkgs-unstable` — no module needs to curry its arguments.
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
@@ -54,14 +54,18 @@
       nixosConfigurations = {
         gridania = nixpkgs.lib.nixosSystem {
           inherit system pkgs;
+          specialArgs = {
+            inherit inputs pkgs-unstable;
+          };
 
           modules = [
             lanzaboote.nixosModules.lanzaboote
 
-            ((import ./hosts/gridania/configuration.nix) { inherit pkgs-unstable; })
-            ((import ./hosts/gridania/lanza.nix))
-            ((import ./modules) { inherit pkgs-unstable; })
+            # Host entry point: hardware scan + configuration + secure boot.
+            ./hosts/gridania
 
+            # Shared dendritic module tree (core, services, apps).
+            ./modules
           ];
         };
       };

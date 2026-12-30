@@ -1,9 +1,7 @@
-{ pkgs-unstable }:
+# Entry point of the shared module tree.
+# Every directory under ./nixos (core, services, apps, ...) joins the
+# configuration automatically via its default.nix.
+{ lib, ... }:
 {
-  imports = [
-    ./nixos/tester.nix
-    ./nixos/tools/docker.nix
-    ./nixos/tools/stable.nix
-    ((import ./nixos/tools/unstable.nix) { inherit pkgs-unstable; })
-  ];
+  imports = (import ./_lib.nix { inherit lib; }).importDir ./nixos;
 }

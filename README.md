@@ -70,3 +70,53 @@ sudo bootctl install # install to the boot stuff
 install the flake 
 sudo nixos-rebuild boot --flake .#gridania 
 sudo nixos-rebuild switch --flake .#hostname
+
+---
+
+## Working notes (brain)
+
+This folder is the working copy of `https://github.com/phyushin/nixConfig`,
+cloned as the basis for the new NixOS config (see `../README.md`).
+
+### Dendritic layout
+
+Every `.nix` file is a module; each directory's `default.nix` auto-imports its
+siblings and subdirectories (via `modules/_lib.nix` → `importDir`). Drop a file
+or a new app folder anywhere in the tree and it joins the config on the next
+eval — no import lists to maintain.
+
+```
+flake.nix                      # thin: inputs + gridania nixosSystem
+hosts/
+  <host>/
+    default.nix                # host entry point (hardware + configuration + lanza)
+    configuration.nix          # host-specific settings (plain module)
+    hardware-configuration.nix # generated (scripts/copy-hw-config.sh)
+    home.nix                   # Home Manager module (not yet wired into flake)
+modules/
+  _lib.nix                     # importDir helper (non-module)
+  default.nix                  # auto-imports nixos/*
+  nixos/
+    core/                      # user account (tester.nix), base-level modules
+    services/                  # docker + nessus container
+    apps/                      # applications by domain:
+      web-app/                 #   browsers, API/proxy testing (burp, bruno, ...)
+      mobile/                  #   android studio, apktool, jadx, scrcpy, ...
+      network/                 #   nmap, DNS enum, VPN/bluetooth, tailscale
+      cloud/                   #   terraform, k8s, awscli, containers
+      pentest/                 #   metasploit, nikto, ffuf, nuclei, ...
+      dev/                     #   editors, language toolchains, databases
+      desktop/                 #   comms, office/graphics apps
+      games/                   #   steam, emulators, wine
+      utilities/               #   misc CLI/system tools
+```
+
+- Unstable packages: modules destructure `pkgs-unstable` from the flake's
+  `specialArgs` — no currying anywhere.
+- Flake inputs: nixpkgs 25.11 (stable) + nixpkgs-unstable, lanzaboote v1.0.0,
+  hyprland, headplane. System: x86_64-linux, unfree allowed.
+- Active configuration: `gridania` (pentesting setup); `hosts/default` is the
+  template for a fresh machine.
+- Status: converted to dendritic model; not yet rebuilt/tested on target
+  hardware (no nix on this Windows box — validate with
+  `nixos-rebuild build --flake .#gridania` on the machine).
