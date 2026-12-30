@@ -116,8 +116,13 @@ modules/
   `specialArgs` — no currying anywhere.
 - Flake inputs: nixpkgs 25.11 (stable) + nixpkgs-unstable, lanzaboote v1.0.0,
   hyprland, headplane. System: x86_64-linux, unfree allowed.
-- Active configuration: `gridania` (pentesting setup); `hosts/default` is the
-  template for a fresh machine.
-- Status: converted to dendritic model; not yet rebuilt/tested on target
-  hardware (no nix on this Windows box — validate with
-  `nixos-rebuild build --flake .#gridania` on the machine).
+- Active configurations: `gridania` (pentesting laptop, UEFI + lanzaboote)
+  and `voidsent` (test-bed VM at 10.0.0.222, BIOS boot → grub, no
+  lanzaboote). `hosts/default` is the template for a fresh machine.
+- `scripts/copy-hw-config.sh [hostname]` copies the running system's
+  hardware scan into `hosts/<hostname>/` (defaults to `hostname`).
+- SSH to test bed: `ssh -i ..\..\ai_bot_key phyu@10.0.0.222` (key in
+  `brain/`); repo lives at `~/nixos-config` there. Note: nix's git flake
+  source only sees committed files — commit before evaluating on the VM.
+- Status: dendritic conversion + matrix/keycloak/postgres services added;
+  voidsent deploy in progress (`nixos-rebuild switch --flake .#voidsent`).

@@ -46,12 +46,11 @@
       # ];
     };
 
-    # "postgres" is added automatically because database.name is psycopg2.
-    # "oidc" is needed once the oidc_providers block above is enabled.
-    extraDependencies = [
-      # "oidc"
-      "postgres"
-    ];
+    # 25.11 module: "postgres" is added automatically because
+    # database.name is psycopg2, and "oidc" is added automatically once
+    # the oidc_providers block above is enabled. `extras` lists any
+    # additional synapse optional-dependency groups.
+    extras = [ ];
   };
 
   # Synapse client-server endpoint (federation 8448 can be opened later,

@@ -52,6 +52,22 @@
     in
     {
       nixosConfigurations = {
+        # voidsent: test-bed VM (BIOS boot — no lanzaboote).
+        voidsent = nixpkgs.lib.nixosSystem {
+          inherit system pkgs;
+          specialArgs = {
+            inherit inputs pkgs-unstable;
+          };
+
+          modules = [
+            # Host entry point: hardware scan + configuration.
+            ./hosts/voidsent
+
+            # Shared dendritic module tree (core, services, apps).
+            ./modules
+          ];
+        };
+
         gridania = nixpkgs.lib.nixosSystem {
           inherit system pkgs;
           specialArgs = {
