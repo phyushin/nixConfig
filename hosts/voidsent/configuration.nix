@@ -233,6 +233,9 @@
 
   virtualisation = {
     vmware.host.enable = true;
+    # voidsent is itself a VMware VM — the guest module provides
+    # vmtoolsd.service (the open-vm-tools package alone doesn't).
+    vmware.guest.enable = true;
     docker.enable = true;
   };
 
