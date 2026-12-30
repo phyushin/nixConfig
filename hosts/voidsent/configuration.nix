@@ -13,6 +13,12 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+
+    # Opt-in services (library at modules/services/, not auto-imported).
+    # voidsent is the test bed: docker + the matrix stack.
+    ../../modules/services/docker.nix
+    ../../modules/services/matrix.nix # pulls in postgresql.nix
+    # ../../modules/services/keycloak.nix # not needed on this box
   ];
 
   tester = {

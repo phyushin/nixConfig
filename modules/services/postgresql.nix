@@ -8,6 +8,10 @@
 {
   services.postgresql = {
     enable = true;
+    # Synapse requires 'C' collation (it rejects en_GB.UTF-8 etc.).
+    # Forces the cluster locale at initdb time; wipe /var/lib/postgresql
+    # once if the data dir was initialised before this option existed.
+    initdbArgs = [ "--locale=C" ];
     ensureDatabases = [ "matrix-synapse" ];
     ensureUsers = [
       {

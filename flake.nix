@@ -60,10 +60,10 @@
           };
 
           modules = [
-            # Host entry point: hardware scan + configuration.
+            # Host entry point: hardware scan + configuration + services.
             ./hosts/voidsent
 
-            # Shared dendritic module tree (core, services, apps).
+            # Shared dendritic module tree (core, apps).
             ./modules
           ];
         };
@@ -77,10 +77,10 @@
           modules = [
             lanzaboote.nixosModules.lanzaboote
 
-            # Host entry point: hardware scan + configuration + secure boot.
+            # Host entry point: hardware scan + configuration + services.
             ./hosts/gridania
 
-            # Shared dendritic module tree (core, services, apps).
+            # Shared dendritic module tree (core, apps).
             ./modules
           ];
         };

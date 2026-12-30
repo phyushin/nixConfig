@@ -13,6 +13,9 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+
+    # Opt-in services (library at modules/services/, not auto-imported).
+    ../../modules/services/docker.nix
   ];
 
   tester = {

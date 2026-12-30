@@ -1,5 +1,5 @@
 # Cloud, containers, and infrastructure-as-code tooling.
-# The docker service itself lives in modules/nixos/services/docker.nix.
+# The docker service itself lives in modules/services/docker.nix.
 { pkgs, ... }:
 
 {

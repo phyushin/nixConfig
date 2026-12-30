@@ -10,6 +10,9 @@
 { lib, pkgs, ... }:
 
 {
+  # Keycloak provisions its DB on the local postgres service.
+  imports = [ ./postgresql.nix ];
+
   services.keycloak = {
     enable = true;
 
@@ -19,6 +22,10 @@
     settings = {
       # Required: public base URL of this Keycloak instance.
       hostname = "sso.example.com";
+      # Keycloak 26+ (quarkus) exits with status 2 unless HTTP is explicitly
+      # enabled or HTTPS key material is configured. No TLS proxy yet, so
+      # serve plain HTTP on http-port.
+      http-enabled = true;
       http-port = 8080;
       # Relax hostname checks until a real TLS-terminating proxy is in front.
       hostname-strict = false;

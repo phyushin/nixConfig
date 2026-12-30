@@ -13,6 +13,9 @@
 { lib, pkgs, ... }:
 
 {
+  # Synapse needs the local postgres service (matrix-synapse DB/user).
+  imports = [ ./postgresql.nix ];
+
   services.matrix-synapse = {
     enable = true;
 

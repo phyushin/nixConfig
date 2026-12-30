@@ -15,6 +15,12 @@
     ./hardware-configuration.nix
     
     # inputs.home-manager.nixosModules.default
+
+    # Opt-in services (library at modules/services/, not auto-imported),
+    # e.g.:
+    # ../../modules/services/docker.nix
+    # ../../modules/services/matrix.nix
+    # ../../modules/services/keycloak.nix
   ];
 
   tester = {
