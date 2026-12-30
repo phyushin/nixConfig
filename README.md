@@ -98,7 +98,8 @@ modules/
   default.nix                  # auto-imports nixos/*
   nixos/
     core/                      # user account (tester.nix), base-level modules
-    services/                  # docker + nessus container
+    services/                  # docker (+ nessus), postgresql,
+                               # matrix-synapse, keycloak (OIDC IdP)
     apps/                      # applications by domain:
       web-app/                 #   browsers, API/proxy testing (burp, bruno, ...)
       mobile/                  #   android studio, apktool, jadx, scrcpy, ...
