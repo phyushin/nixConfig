@@ -47,10 +47,9 @@
       };
     };
 
-    blacklistedKernelModules = [ "rtl8xxxu" ];
-    extraModulePackages = with config.boot.kernelPackages; [
-      rtl88xxau-aircrack
-    ];
+    # No rtl88xxau-aircrack / rtl8xxxu blacklist here: voidsent is a VM with
+    # no WiFi dongle. (The driver is marked broken in 26.11; gridania keeps it
+    # via the flake-level problems handler.)
   };
 
   nix.settings.experimental-features = [

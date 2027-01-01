@@ -39,6 +39,12 @@
         inherit system;
         config = {
           allowUnfree = true;
+          # 26.11: rtl88xxau-aircrack (RTL8812AU dongle driver, pinned to a
+          # 2024 driver) is marked broken against the 6.18 kernel. gridania
+          # still wants it for monitor mode; downgrade the hard eval error to
+          # a warning. If the build itself fails on gridania, drop the package
+          # from hosts/gridania.
+          problems.handlers.rtl88xxau-aircrack.broken = "warn";
         };
       };
 
