@@ -15,7 +15,7 @@
       jdk11
       kicad # EDA
       nodejs_24
-      nodePackages."@angular/cli"
+      angular-cli # was nodePackages."@angular/cli"; nodePackages removed in 26.11
       platformio
       platformio-core
       python312
